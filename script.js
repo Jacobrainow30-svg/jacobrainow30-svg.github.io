@@ -1,139 +1,329 @@
-let blueX = 100;
-let blueY = 200;
 
-let orangeX = 500;
-let orangeY = 200;
 
-let ballX = 300;
-let ballY = 200;
-let ballVX = 0;
-let ballVY = 0;
+let players = [
+    {
+        name: "Maggie Steffens",
+        position: "Attacker",
+        team: "United States"
+    },
+    {
+        name: "Ashleigh Johnson",
+        position: "Goalkeeper",
+        team: "United States"
+    },
+    {
+        name: "Nikola Jaksic",
+        position: "Utility",
+        team: "Serbia"
+    }
+];
 
-let blueScore = 0;
-let orangeScore = 0;
-let playerSpeed = 4;
-let ballBounce = 0.15;
-let ballFriction = 0.98;
-function setup() {
-  createCanvas(600, 400);
+
+
+let editingPlayer = -1;
+
+
+
+function displayPlayers() {
+
+    let list = document.getElementById("playerList");
+
+    if (list == null) {
+        return;
+    }
+
+    list.innerHTML = "";
+
+    for (let i = 0; i < players.length; i++) {
+
+        let player = players[i];
+
+        let entry = document.createElement("div");
+
+        entry.className = "player-entry";
+
+        entry.innerHTML =
+            "<h3>" + player.name + "</h3>" +
+            "<p>Position: " + player.position + "</p>" +
+            "<p>Team: " + player.team + "</p>" +
+            "<button onclick='editPlayer(" + i + ")'>EDIT</button>" +
+            "<button onclick='removePlayer(" + i + ")'>REMOVE</button>";
+
+        list.appendChild(entry);
+    }
 }
 
-let moveOrangeUp = false;
-let moveOrangeDown = false;
-let moveOrangeLeft = false;
-let moveOrangeRight = false;
 
-function draw() {
-  background(40, 150, 65);
 
-  stroke(255);
-  strokeWeight(3);
-  noFill();
-  rect(10, 10, 580, 380);
-  line(300, 10, 300, 390);
-  circle(300, 200, 100);
 
-  for (let i = 0; i < 5; i++) {
-    line(150 + i * 75, 10, 150 + i * 75, 20);
-  }
-  rect(10, 150, 25, 100);
-  rect(555, 150, 35, 100);
+function addPlayer() {
 
-  if (keyIsDown(LEFT_ARROW)) blueX -= playerSpeed;
-  if (keyIsDown(RIGHT_ARROW)) blueX += playerSpeed;
-  if (keyIsDown(UP_ARROW)) blueY -= playerSpeed;
-  if (keyIsDown(DOWN_ARROW)) blueY += playerSpeed;
+    let name = document.getElementById("playerName").value;
+    let position = document.getElementById("playerPosition").value;
+    let team = document.getElementById("playerTeam").value;
 
-  if (moveOrangeUp) orangeY -= playerSpeed;
-  if (moveOrangeDown) orangeY += playerSpeed;
-  if (moveOrangeLeft) orangeX -= playerSpeed;
-  if (moveOrangeRight) orangeX += playerSpeed;
+    if (name == "" || position == "" || team == "") {
 
-  blueX = constrain(blueX, 50, 550);
-  blueY = constrain(blueY, 30, 370);
-  orangeX = constrain(orangeX, 50, 550);
-  orangeY = constrain(orangeY, 30, 370);
+        alert("Please fill in all three boxes.");
 
-  ballX += ballVX;
-  ballY += ballVY;
+    } else {
 
-  if (ballY < 25 || ballY > 375) {
-    ballVY *= -1;
-  }
-  if (ballX < 20 || ballX > 580) {
-    ballVX *= -1;
-  }
-  ballVX *= 1.01;
-  ballVY *= 1.01;
+        let newPlayer = {
+            name: name,
+            position: position,
+            team: team
+        };
 
-  ballVX *= ballFriction;
-  ballVY *= ballFriction;
+        if (editingPlayer == -1) {
 
-  
-  if (dist(blueX, blueY, ballX, ballY) < 30) {
-    ballVX = (ballX - blueX) * ballBounce;
-    ballVY = (ballY - blueY) * ballBounce;
-  }
-  if (dist(orangeX, orangeY, ballX, ballY) < 30) {
-    ballVX = (ballX - orangeX) * ballBounce;
-    ballVY = (ballY - orangeY) * ballBounce;
-  }
-  if (ballX > 575 && ballY > 150 && ballY < 250) {
-    blueScore++;
-    resetBall();
-  }
-  if (ballX < 25 && ballY > 150 && ballY < 250) {
-    orangeScore++;
-    resetBall();
-  }
-  
-  noStroke();
-  fill(40, 100, 255);
-  rect(blueX - 15, blueY - 10, 30, 20, 5);
-  fill(180, 220, 255);
-  rect(blueX - 7, blueY - 7, 14, 6, 2);
+            players.push(newPlayer);
 
-  fill(255, 130, 20);
-  rect(orangeX - 15, orangeY - 10, 30, 20, 5);
-  fill(255, 220, 150);
-  rect(orangeX - 7, orangeY - 7, 14, 6, 2);
+        } else {
 
-  fill(255);
-  circle(ballX, ballY, 20);
+            players[editingPlayer] = newPlayer;
 
-  fill(255);
-  textSize(20);
-  textAlign(CENTER);
-  text(blueScore + "-" + orangeScore, 300, 30);
+            editingPlayer = -1;
+        }
 
-  textSize(12);
-  text("BLUE:Arrow KEYS", 105, 385);
-  text("ORANGE:WASD", 490, 385);
+        displayPlayers();
+
+        document.getElementById("playerName").value = "";
+        document.getElementById("playerPosition").value = "";
+        document.getElementById("playerTeam").value = "";
+
+        document.getElementById("playerSubmitButton").innerHTML =
+            "ADD PLAYER";
+    }
 }
 
-function resetBall() {
-  ballX = 300;
-  ballY = 200;
-  ballVX = 0;
-  ballVY = 0;
-  blueX = 100;
-  blueY = 200;
 
-  orangeX = 500;
-  orangeY = 200;
-}
-function keyPressed() {
-  if (key === "w" || key === "W") moveOrangeUp = true;
-  if (key === "s" || key === "S") moveOrangeDown = true;
-  if (key === "a" || key === "A") moveOrangeLeft = true;
-  if (key === "d" || key === "D") moveOrangeRight = true;
-  return false;
+
+
+function editPlayer(number) {
+
+    editingPlayer = number;
+
+    document.getElementById("playerName").value =
+        players[number].name;
+
+    document.getElementById("playerPosition").value =
+        players[number].position;
+
+    document.getElementById("playerTeam").value =
+        players[number].team;
+
+    document.getElementById("playerSubmitButton").innerHTML =
+        "SAVE CHANGES";
 }
 
-function keyReleased() {
-  moveOrangeUp = false;
-  moveOrangeDown = false;
-  moveOrangeLeft = false;
-  moveOrangeRight = false;
-  return false;
+
+
+
+function removePlayer(number) {
+
+    let confirmRemove = confirm("Remove this player?");
+
+    if (confirmRemove == true) {
+
+        for (let i = number; i < players.length - 1; i++) {
+
+            players[i] = players[i + 1];
+        }
+
+        players.length = players.length - 1;
+
+        if (editingPlayer == number) {
+
+            editingPlayer = -1;
+
+            document.getElementById("playerName").value = "";
+            document.getElementById("playerPosition").value = "";
+            document.getElementById("playerTeam").value = "";
+
+            document.getElementById("playerSubmitButton").innerHTML =
+                "ADD PLAYER";
+        }
+
+        displayPlayers();
+    }
+}
+
+
+
+
+displayPlayers();
+
+
+
+
+let questions = [
+
+    {
+        question: "How many players are in the pool for one team?",
+        answer1: "5",
+        answer2: "7",
+        answer3: "9",
+        correct: 1
+    },
+
+    {
+        question: "What is the eggbeater used for?",
+        answer1: "Staying elevated",
+        answer2: "Passing",
+        answer3: "Shooting",
+        correct: 0
+    },
+
+    {
+        question: "How long is a typical shot clock?",
+        answer1: "15 seconds",
+        answer2: "20 seconds",
+        answer3: "30 seconds",
+        correct: 2
+    },
+
+    {
+        question: "Which position protects the goal?",
+        answer1: "Center",
+        answer2: "Goalkeeper",
+        answer3: "Driver",
+        correct: 1
+    },
+
+    {
+        question: "What is an assist?",
+        answer1: "A blocked shot",
+        answer2: "A foul",
+        answer3: "A pass leading to a goal",
+        correct: 2
+    }
+
+];
+
+
+
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+
+
+function showQuestion() {
+
+    let question = questions[currentQuestion];
+
+    document.getElementById("question").innerHTML =
+        question.question;
+
+    document.getElementById("answer1").innerHTML =
+        question.answer1;
+
+    document.getElementById("answer2").innerHTML =
+        question.answer2;
+
+    document.getElementById("answer3").innerHTML =
+        question.answer3;
+
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("nextButton").hidden = true;
+
+    answered = false;
+}
+
+
+
+
+function checkAnswer(choice) {
+
+    if (answered == true) {
+        return;
+    }
+
+    answered = true;
+
+    let correctAnswer = questions[currentQuestion].correct;
+
+    if (choice == correctAnswer) {
+
+        score = score + 1;
+
+        document.getElementById("feedback").innerHTML =
+            "Correct! Good job.";
+
+    } else {
+
+        document.getElementById("feedback").innerHTML =
+            "Incorrect. Try the next question.";
+    }
+
+    document.getElementById("score").innerHTML =
+        "Score: " + score;
+
+    document.getElementById("nextButton").hidden = false;
+}
+
+
+
+function nextQuestion() {
+
+    currentQuestion = currentQuestion + 1;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        finishQuiz();
+    }
+}
+
+
+
+
+function finishQuiz() {
+
+    document.getElementById("question").innerHTML =
+        "Quiz Completed!";
+
+    document.getElementById("answer1").hidden = true;
+    document.getElementById("answer2").hidden = true;
+    document.getElementById("answer3").hidden = true;
+
+    document.getElementById("nextButton").hidden = true;
+
+    document.getElementById("feedback").innerHTML =
+        "You scored " + score + " out of " + questions.length + "!";
+
+    document.getElementById("restartButton").hidden = false;
+}
+
+
+
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("score").innerHTML = "Score: 0";
+
+    document.getElementById("answer1").hidden = false;
+    document.getElementById("answer2").hidden = false;
+    document.getElementById("answer3").hidden = false;
+
+    document.getElementById("restartButton").hidden = true;
+
+    showQuestion();
+}
+
+
+
+
+if (document.getElementById("question") != null) {
+
+    showQuestion();
+
 }

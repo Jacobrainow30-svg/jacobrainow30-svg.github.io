@@ -1,0 +1,271 @@
+body{
+    margin:0;
+    padding:0;
+    font-family: sans-serif;
+    background-color: #eef4f8;
+    color: #142b40;
+
+}
+
+nav{
+background-color: #09243c;
+color: white;
+padding: 20px;
+display: flex;
+justify-content: space-around;
+align-items: center;
+flex-wrap: wrap;
+}
+nav h2{
+font-size: 22px;
+letter-spacing: 2px;
+}
+nav a {
+color: white;
+text-decoration: none;
+margin: 10px;
+font-weight: bold;
+transition: color 0.3s;
+}
+nav a:hover{
+    color:#40b9ed;
+}
+.hero {
+    background: linear-gradient(135deg,#092443,#087db5);
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+}
+.hero h1 {
+    font-size: 55px
+    margin-bottom 15px;
+}
+
+.hero h3 {
+    font-size: 23px;
+}
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 2opx auto;
+}
+.page-header {
+background:linear-gradient(135deg,#09243c,#087db5);
+color: white;
+text-align: center;
+padding: 65px 20px;
+}
+.page-header h1{
+    font-size: 42px;
+    letter-spacing: 2px
+
+}
+main {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+}
+section{
+    margin-top: 55px;
+    margin-bottom: 55px;
+}
+section h2{
+    color: #0b416b;
+    font-size: 29px;
+    border-left: 5px solid #20a5dc;
+    padding-left: 12px;
+}
+section p{
+    line-height: 1.7;
+font-size:16px;
+}
+.cards{
+    display: flex;
+    flex-wrap:wrap;
+    gap: 22px;
+}
+.card{
+    background-color:white;
+    padding: 23px;
+    border-radius:1opx;
+    flex:1 1 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 7px 16px rgba(0,0,0,0,15);
+}
+.card h1{
+    color:#087db5;
+    font-size: 43px;
+}
+.card h3{
+    color: #087db5;
+    font-size: 21px;
+}
+.card p{
+    color: #43596b;
+}
+.card a {
+    color:#087db5;
+    font-weight: bold;
+    text-decoration: none;
+}
+.card a:hover{
+    text-decoration: underline;
+}
+.card img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.button{
+    display: inline-block;
+    background-color: #20a5dc;
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-weight: bold;
+    transition: background-color 0,3s;
+}
+.button:hover {
+    background-color: #087db5;
+}
+button {
+    background-color: #087db5;
+    color:white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+button:hover{
+    background-color: #064d76;
+}
+table{
+    width:100%;
+    background-color: white;
+    border-collapse: collapse;
+    box-shadow: 0 3px 8px rgba (0,0,0,0,.08);
+}
+th{
+    background-color: #09243c;
+    color: white;
+}
+th, td {
+    padding: 16px;
+    text-align: left;
+    border: 1px solid #dddddd;
+}
+tr:hover{
+    background-color:#e1f3fa;
+}
+.rules{
+    background-color:white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+.rules h3{
+    color: #087db5;
+}
+input {
+    padding:12px;
+    margin: 5px;
+    border: 1px solid #aaaaaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+input:focus{
+    outline: 2px solid #20a5dc;
+}
+#playerList{
+    display: flex;
+    flex-wrap: wrap;
+    gap:15px;
+    margin-top: 20px;
+}
+.player-entry{
+    background-color: white;
+    padding: 18px;
+    border-left: 5px solid #087db5;
+    border-radius: 6px;
+    flex: 1 1 200px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+.player-entry h3{
+    color: #087db5;
+}
+.quiz-box h3{
+    color: #0b416b;
+}
+quiz-box button{
+display:block;
+width:90%;
+max-width: 500px;
+margin: 12px auto;
+}
+#feedback {
+    color: #087db5;
+    font-size: 19px;
+}
+#score {
+    font-weight: bold;
+}
+.final-section{
+    background-color:#d9edf8;
+    padding: 35px;
+    border-radius:10px;
+    text-align: center;
+}
+.final-section h2{
+    border: none;
+    padding: 0;
+}
+footer{
+    background-color: #09243c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+footer p{
+    margin: 8px;
+}
+@media (max-width: 600px){
+    nav{
+        flex-direction: column;
+    }
+    nav h2 {
+        margin-bottom: 15px;
+    }
+    .hero{
+        padding: 75px 15px;
+    }
+    .hero h1{
+        font-size: 35px;
+    }
+    .hero h3{
+        font-size: 19px;
+    }
+    .page-header h1{
+        font-size:30px;
+    }
+    main{
+        width:92%;
+    }
+    section h2{
+        font-size:24px;
+    }
+    input{
+        width: 90%;
+    }
+}
